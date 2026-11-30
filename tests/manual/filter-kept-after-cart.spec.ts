@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ request }) => {
-  await request.post('/api/test/reset');
+  const res = await request.post('/api/test/reset');
+  expect(res.ok(), `reset failed with status ${res.status()}`).toBeTruthy();
 });
 
 test('category filter is kept after visiting the cart', async ({ page }) => {

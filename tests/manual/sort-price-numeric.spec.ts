@@ -9,7 +9,8 @@ const isAscending = (p: number[]) => p.length > 1 && p.every((v, i) => i === 0 |
 const isDescending = (p: number[]) => p.length > 1 && p.every((v, i) => i === 0 || p[i - 1] >= v);
 
 test.beforeEach(async ({ request }) => {
-  await request.post('/api/test/reset');
+  const res = await request.post('/api/test/reset');
+  expect(res.ok(), `reset failed with status ${res.status()}`).toBeTruthy();
 });
 
 test('sorting by price low to high orders prices numerically', async ({ page }) => {

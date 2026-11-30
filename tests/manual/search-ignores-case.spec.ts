@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ request }) => {
-  await request.post('/api/test/reset');
+  const res = await request.post('/api/test/reset');
+  expect(res.ok(), `reset failed with status ${res.status()}`).toBeTruthy();
 });
 
 test('search finds products regardless of letter case', async ({ page }) => {
